@@ -745,10 +745,82 @@ footer p { color: #303331; }
 .about-box { background: #c3ded7; border-color: #97b9b0; color: #000000; }
 .about-box h3, .about-box i { color: #000000; }
 .about .details p, .about .details strong { color: #000000; }
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #e5ddf3;
+    color: #000000;
+    animation: intro-screen-out .65s ease 2.1s forwards;
+}
+
+.intro-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: intro-card-in .8s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.intro-photo {
+    width: 170px;
+    height: 170px;
+    margin-bottom: 22px;
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 14px 45px rgba(41, 26, 72, .18);
+}
+
+.intro-greeting {
+    margin-bottom: 6px;
+    color: #4b2878;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.intro-card h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+}
+
+.intro-role {
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+@keyframes intro-card-in {
+    from { opacity: 0; transform: translateY(24px) scale(.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes intro-screen-out {
+    to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intro-screen { animation-duration: .1s; animation-delay: .4s; }
+    .intro-card { animation-duration: .1s; }
+}
 </style>
 </head>
 
 <body>
+
+<div class="intro-screen" role="status" aria-label="Welcome to Mayavathi's portfolio">
+    <div class="intro-card">
+        <img class="intro-photo" src="assets/images/profile.jpeg" alt="Mayavathi S">
+        <p class="intro-greeting">Welcome to my portfolio</p>
+        <h2>Mayavathi S</h2>
+        <p class="intro-role">Aspiring Developer &amp; Data Analyst</p>
+    </div>
+</div>
 
 <header>
     <div class="container">
@@ -1099,6 +1171,14 @@ footer p { color: #303331; }
                     <div>
                         <h4>Email</h4>
                         <span>mayavathi90@gmail.com</span>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <a href="tel:+918088817989">+91 80 8881 7989</a>
                     </div>
                 </div>
 
